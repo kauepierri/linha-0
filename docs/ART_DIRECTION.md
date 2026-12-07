@@ -1,6 +1,14 @@
-# Guia Visual — Linha 0 | v1.0
+# Guia Visual — Linha 0 | v1.1
 
 Aprovado em 07/12/2026. Referências oficiais: imagem da estação ferroviária em pixel art; arte original de Sol, Lua e Sombra; fichas aprovadas de Pierre e Miss Simons (sem bolsa e cachecol). As imagens ainda precisam ser anexadas ao repositório.
+
+## Distinção visual obrigatória — v1.1 (07/12/2026)
+
+**[HISTÓRIA]** A imagem aprovada de Pierre sentado na cama arrumando a mochila, quadro somente de montanhas e luz quente da janela, é a nova referência principal para todas as ilustrações narrativas. Pixel art de acabamento intermediário: pixels visíveis porém finos, sombreamento controlado, contornos limpos, proporções estilizadas da ficha turnaround, sem realismo excessivo nem pixelização grosseira. Preservar cabelo, barba, óculos, roupas e mochila. Enquadramento cinematográfico 16:9, sem textos ou balões embutidos. Usar a própria imagem como referência nas próximas gerações; variar iluminação conforme a cena. A arte anterior do trem permanece referência de composição e decoração, mas seu acabamento deve seguir esta nova âncora quando necessário.
+
+**[JOGO]** Pixel art de resolução efetiva inferior, pixels mais evidentes, sprite scale oficial (personagens menores e simplificados), câmera superior 3/4 e cenário modular sem personagens incorporados. A diferença entre história e jogo deve ser evidente. Os parâmetros de resolução continuam sujeitos a teste no Godot.
+
+**Imagem oficial:** Prólogo, Cena 01, Imagem 01 — Pierre arrumando a mochila em casa. Arquivo na biblioteca: Linha 0 - Prologo - Cena 01 - Pierre em casa.png. Upload binário no GitHub pendente.
 
 ## Estilo e câmera
 - Pixel art detalhada, acabamento artesanal, perspectiva superior 3/4.
@@ -44,4 +52,4 @@ A atmosfera deve ser acolhedora, misteriosa e levemente surreal.
 Evite fotorrealismo, renderização 3D, estética vetorial, suavização excessiva e alterações nos personagens aprovados.
 
 ## Próximo estudo
-Imagem-âncora do interior do trem com Pierre e Miss Simons, antes da travessia. Ainda não produzida.
+Cena 01, Imagem 02 — Pierre chegando à estação ferroviária, seguindo a nova âncora narrativa.
