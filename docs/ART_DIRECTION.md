@@ -8,7 +8,7 @@ Aprovado em 07/12/2026. Referências oficiais: imagem da estação ferroviária 
 
 **[JOGO]** Pixel art de resolução efetiva inferior, pixels mais evidentes, sprite scale oficial (personagens menores e simplificados), câmera superior 3/4 e cenário modular sem personagens incorporados. A diferença entre história e jogo deve ser evidente. Os parâmetros de resolução continuam sujeitos a teste no Godot.
 
-**Imagem oficial:** Prólogo, Cena 01, Imagem 01 — Pierre arrumando a mochila em casa. Arquivo na biblioteca: Linha 0 - Prologo - Cena 01 - Pierre em casa.png. Upload binário no GitHub pendente.
+**Imagem oficial:** As duas imagens oficiais do prólogo, Cena 01, foram aprovadas em 07/12/2026: Imagem 01 — Pierre em casa; Imagem 02 — chegada à Estação Central. Ambas widescreen 16:9, com a mesma direção de arte narrativa (pixel art intermediária, contornos definidos, sombreamento controlado e luz cinematográfica), baseada no acabamento da Estação Central. Arquivos oficiais na biblioteca: Linha 0 - Prologo - Cena 01 - Imagem 01 - 16x9.png e Linha 0 - Prologo - Cena 01 - Imagem 02 - 16x9.png. Substituem as versões anteriores como referências oficiais. Upload binário ao GitHub pendente.
 
 ## Estilo e câmera
 - Pixel art detalhada, acabamento artesanal, perspectiva superior 3/4.
@@ -52,4 +52,4 @@ A atmosfera deve ser acolhedora, misteriosa e levemente surreal.
 Evite fotorrealismo, renderização 3D, estética vetorial, suavização excessiva e alterações nos personagens aprovados.
 
 ## Próximo estudo
-Cena 01, Imagem 02 — Pierre chegando à estação ferroviária, seguindo a nova âncora narrativa.
+Cena 02 — trecho jogável do embarque, com sprites independentes e cenário de menor resolução.
