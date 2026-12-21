@@ -72,8 +72,36 @@ func _run() -> void:
 	game.call("_on_interaction_requested", seat)
 	if not _check(bool(game.get("_finish_overlay").visible), "Com a mala no lugar e o café, Pierre senta e o trecho termina."):
 		return
-	print("PASS: movimento, colisão, mala, bilhete, caderno, café e conclusão do trecho.")
+
+	# A tela final precisa funcionar só com o teclado, por Enter, Espaço ou E.
+	for key: Key in [KEY_ENTER, KEY_SPACE, KEY_E]:
+		await _press_key(key)
+		if not _check(current_scene != null and current_scene.scene_file_path == "res://scenes/story/crossing.tscn", "A tecla %s precisa continuar para a travessia." % OS.get_keycode_string(key)):
+			return
+		unload_current_scene()
+		await process_frame
+
+	# Voltar ao menu encerra a partida: a próxima começa sem itens nem anotações.
+	var menu := load("res://scenes/main/main_menu.tscn").instantiate() as Control
+	root.add_child(menu)
+	await process_frame
+	if not _check((root.get_node("Inventory").get("items") as Array).is_empty(), "Uma partida nova precisa começar sem itens."):
+		return
+	if not _check((root.get_node("Notebook").get("notes") as Array).is_empty(), "Uma partida nova precisa começar sem anotações."):
+		return
+	print("PASS: movimento, colisão, mala, bilhete, caderno, café, conclusão pelo teclado e partida nova limpa.")
 	quit(0)
+
+
+func _press_key(key: Key) -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = key
+		event.physical_keycode = key
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		await process_frame
+		await process_frame
 
 
 func _check(condition: bool, message: String) -> bool:

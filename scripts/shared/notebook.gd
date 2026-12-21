@@ -29,6 +29,15 @@ func add_note(id: String, title: String, text: String, essential := true) -> boo
 	return true
 
 
+## Apaga as anotações para uma partida nova.
+func clear() -> void:
+	notes.clear()
+	if _toast_tween != null:
+		_toast_tween.kill()
+	_toast.modulate.a = 0.0
+	_refresh()
+
+
 func has_note(id: String) -> bool:
 	return notes.any(func(n: Dictionary) -> bool: return n["id"] == id)
 

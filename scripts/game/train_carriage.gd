@@ -23,6 +23,7 @@ var luggage_placed := false
 var has_coffee := false
 var _objective: Label
 var _finish_overlay: ColorRect
+var _continue_button: Button
 var _ticket: Control
 var _card_text: RichTextLabel
 var _card_hint: Label
@@ -43,6 +44,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _ticket.visible and (event.is_action_pressed("interact") or event.is_action_pressed("advance")):
 		get_viewport().set_input_as_handled()
 		_close_ticket()
+	elif _finish_overlay.visible and event.is_action_pressed("interact"):
+		# Enter e Espaço já acionam o botão selecionado; aqui o E faz o mesmo.
+		get_viewport().set_input_as_handled()
+		_start_crossing()
 
 
 func _goal_text() -> String:
@@ -109,6 +114,7 @@ func _build_hud() -> void:
 	menu_button.size = Vector2(168, 34)
 	menu_button.pressed.connect(_start_crossing)
 	panel.add_child(menu_button)
+	_continue_button = menu_button
 
 
 func _on_interaction_requested(target: Area2D) -> void:
@@ -203,6 +209,7 @@ func _place_luggage() -> void:
 
 func _sit_down() -> void:
 	_finish_overlay.visible = true
+	_continue_button.grab_focus()
 	_player.set_physics_process(false)
 
 

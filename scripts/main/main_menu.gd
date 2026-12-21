@@ -7,6 +7,9 @@ var _start_button: Button
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	# Ainda não há salvamento: voltar ao menu encerra a partida e limpa itens e anotações.
+	Inventory.clear()
+	Notebook.clear()
 	_build_menu()
 	_start_button.grab_focus()
 

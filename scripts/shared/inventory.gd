@@ -31,6 +31,13 @@ func remove_item(id: String) -> void:
 	changed.emit()
 
 
+## Esvazia tudo para uma partida nova.
+func clear() -> void:
+	items.clear()
+	_refresh()
+	changed.emit()
+
+
 func has_item(id: String) -> bool:
 	return items.any(func(i: Dictionary) -> bool: return i["id"] == id)
 
