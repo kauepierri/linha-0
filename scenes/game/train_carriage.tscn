@@ -1,0 +1,422 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game/train_carriage.gd" id="1_smqh8"]
+[ext_resource type="Texture2D" path="res://assets/game/horizonte.png" id="2_3sark"]
+[ext_resource type="Texture2D" path="res://assets/game/trilhos.png" id="3_3k6mq"]
+[ext_resource type="Script" path="res://scripts/game/scrolling_strip.gd" id="4_log11"]
+[ext_resource type="Texture2D" path="res://assets/game/vagao_passageiros_tela.png" id="5_soq4d"]
+[ext_resource type="Script" path="res://scripts/game/interactable.gd" id="6_irfkw"]
+[ext_resource type="Texture2D" path="res://assets/game/mala.png" id="7_vda41"]
+[ext_resource type="Texture2D" path="res://assets/game/vagao_cafe_tela.png" id="8_5gsjt"]
+[ext_resource type="PackedScene" path="res://scenes/game/player.tscn" id="9_dldei"]
+[ext_resource type="Script" path="res://scripts/game/interaction_hud.gd" id="10_pbdge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqhct"]
+size = Vector2(90, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_totj5"]
+size = Vector2(90, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjyla"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mytd2"]
+size = Vector2(60, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f1y1d"]
+size = Vector2(90, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uxl8c"]
+size = Vector2(90, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2pe2e"]
+size = Vector2(90, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b5j7k"]
+size = Vector2(90, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2j0yr"]
+size = Vector2(90, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pvu4d"]
+size = Vector2(90, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oj7fh"]
+size = Vector2(100, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8k3w8"]
+size = Vector2(100, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7xdiy"]
+size = Vector2(740, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onp08"]
+size = Vector2(760, 175)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_82hg6"]
+size = Vector2(760, 159)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gghw2"]
+size = Vector2(48, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkrbs"]
+size = Vector2(78, 360)
+
+[node name="TrainCarriage" type="Node2D" unique_id=228512266]
+texture_filter = 1
+script = ExtResource("1_smqh8")
+
+[node name="DarkBackdrop" type="ColorRect" parent="." unique_id=547552376]
+offset_right = 760.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.0627451, 0.043137256, 0.07450981, 1)
+
+[node name="Horizon" type="Sprite2D" parent="." unique_id=1888913175]
+position = Vector2(0, -78)
+scale = Vector2(0.34069982, 0.34069982)
+texture = ExtResource("2_3sark")
+centered = false
+
+[node name="Ground" type="ColorRect" parent="." unique_id=627521279]
+offset_top = 236.0
+offset_right = 760.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.09019608, 0.06666667, 0.05882353, 1)
+
+[node name="Tracks" type="Sprite2D" parent="." unique_id=2003092101]
+texture_repeat = 2
+position = Vector2(-20, 252)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_3k6mq")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4000, 237)
+script = ExtResource("4_log11")
+speed = 25.0
+
+[node name="Room" type="Node2D" parent="." unique_id=1772705873]
+position = Vector2(18, 74)
+scale = Vector2(0.21, 0.21)
+
+[node name="Background" type="Sprite2D" parent="Room" unique_id=395515356]
+scale = Vector2(4.7635326, 4.7635326)
+texture = ExtResource("5_soq4d")
+centered = false
+
+[node name="Interactables" type="Node2D" parent="Room" unique_id=1937159428]
+
+[node name="FreeSeat" type="Area2D" parent="Room/Interactables" unique_id=614428343]
+position = Vector2(557, 430)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Assento 3"
+verb = "Sentar"
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/FreeSeat" unique_id=1689793097]
+shape = SubResource("RectangleShape2D_aqhct")
+
+[node name="LuggageSpot" type="Marker2D" parent="Room/Interactables/FreeSeat" unique_id=1534758262]
+position = Vector2(-122, -248)
+
+[node name="WrongSeat" type="Area2D" parent="Room/Interactables" unique_id=1994025293]
+position = Vector2(427, 670)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Assento 10"
+verb = "Sentar"
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/WrongSeat" unique_id=1604710332]
+shape = SubResource("RectangleShape2D_totj5")
+
+[node name="Luggage" type="Area2D" parent="Room/Interactables" unique_id=1633957349]
+position = Vector2(470, 588)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Mala"
+verb = "Abrir"
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/Luggage" unique_id=1608984992]
+shape = SubResource("RectangleShape2D_jjyla")
+
+[node name="Sprite" type="Sprite2D" parent="Room/Interactables/Luggage" unique_id=1810327207]
+scale = Vector2(3.5714285, 3.5714285)
+texture = ExtResource("7_vda41")
+
+[node name="Body" type="StaticBody2D" parent="Room/Interactables/Luggage" unique_id=1819741768]
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/Luggage/Body" unique_id=995259408]
+shape = SubResource("RectangleShape2D_mytd2")
+
+[node name="MissSimons" type="Area2D" parent="Room/Interactables" unique_id=1646290135]
+position = Vector2(427, 420)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Passageira"
+verb = "Observar"
+response_text = "Ela não tira os olhos do jornal."
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/MissSimons" unique_id=591169964]
+shape = SubResource("RectangleShape2D_f1y1d")
+
+[node name="Woman" type="Area2D" parent="Room/Interactables" unique_id=1557289763]
+position = Vector2(900, 420)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Passageira"
+verb = "Observar"
+response_text = "Ela olha a paisagem, distraída."
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/Woman" unique_id=188112049]
+shape = SubResource("RectangleShape2D_uxl8c")
+
+[node name="TiredMan" type="Area2D" parent="Room/Interactables" unique_id=445051085]
+position = Vector2(1447, 420)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Passageiro"
+verb = "Observar"
+response_text = "Ele parece cansado da viagem."
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/TiredMan" unique_id=1414484880]
+shape = SubResource("RectangleShape2D_2pe2e")
+
+[node name="OldMan" type="Area2D" parent="Room/Interactables" unique_id=201068342]
+position = Vector2(213, 680)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Senhor"
+verb = "Observar"
+response_text = "Ele vira a página sem pressa."
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/OldMan" unique_id=2051928854]
+shape = SubResource("RectangleShape2D_b5j7k")
+
+[node name="Sleeper" type="Area2D" parent="Room/Interactables" unique_id=352563774]
+position = Vector2(900, 680)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Rapaz"
+verb = "Observar"
+response_text = "Ele dorme de braços cruzados."
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/Sleeper" unique_id=1961141134]
+shape = SubResource("RectangleShape2D_2j0yr")
+
+[node name="Reader" type="Area2D" parent="Room/Interactables" unique_id=2003919365]
+position = Vector2(1247, 680)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Rapaz"
+verb = "Observar"
+response_text = "Absorto no livro. Nem percebe Pierre."
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/Reader" unique_id=1140039925]
+shape = SubResource("RectangleShape2D_pvu4d")
+
+[node name="Mother" type="Area2D" parent="Room/Interactables" unique_id=1079471837]
+position = Vector2(1447, 680)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Mãe e filho"
+verb = "Observar"
+response_text = "A criança dorme. Melhor não fazer barulho."
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/Mother" unique_id=308830599]
+shape = SubResource("RectangleShape2D_oj7fh")
+
+[node name="Timetable" type="Area2D" parent="Room/Interactables" unique_id=910629699]
+position = Vector2(1600, 470)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Quadro de horários"
+verb = "Ler"
+
+[node name="Shape" type="CollisionShape2D" parent="Room/Interactables/Timetable" unique_id=11177730]
+shape = SubResource("RectangleShape2D_8k3w8")
+
+[node name="CafeRoom" type="Node2D" parent="." unique_id=149297092]
+position = Vector2(361, 74)
+scale = Vector2(0.21, 0.21)
+
+[node name="Background" type="Sprite2D" parent="CafeRoom" unique_id=1347645881]
+scale = Vector2(4.7635326, 4.7635326)
+texture = ExtResource("8_5gsjt")
+centered = false
+
+[node name="Interactables" type="Node2D" parent="CafeRoom" unique_id=1408244727]
+
+[node name="Coffee" type="Area2D" parent="CafeRoom/Interactables" unique_id=1377832080]
+position = Vector2(1137, 440)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_irfkw")
+title = "Balcão do café"
+verb = "Pedir café"
+
+[node name="Shape" type="CollisionShape2D" parent="CafeRoom/Interactables/Coffee" unique_id=1663756955]
+shape = SubResource("RectangleShape2D_7xdiy")
+
+[node name="Walls" type="Node2D" parent="." unique_id=2005189705]
+
+[node name="Top" type="StaticBody2D" parent="Walls" unique_id=1664703219]
+position = Vector2(380, 87.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/Top" unique_id=864726707]
+shape = SubResource("RectangleShape2D_onp08")
+
+[node name="Bottom" type="StaticBody2D" parent="Walls" unique_id=1562379511]
+position = Vector2(380, 280.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/Bottom" unique_id=1780454577]
+shape = SubResource("RectangleShape2D_82hg6")
+
+[node name="Left" type="StaticBody2D" parent="Walls" unique_id=394161456]
+position = Vector2(24, 180)
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/Left" unique_id=592345510]
+shape = SubResource("RectangleShape2D_gghw2")
+
+[node name="Right" type="StaticBody2D" parent="Walls" unique_id=199260943]
+position = Vector2(721, 180)
+
+[node name="Shape" type="CollisionShape2D" parent="Walls/Right" unique_id=1687182881]
+shape = SubResource("RectangleShape2D_vkrbs")
+
+[node name="SeatNumbers" type="Node2D" parent="." unique_id=118290964]
+
+[node name="Seat1" type="Label" parent="SeatNumbers" unique_id=1660212295]
+offset_left = 55.0
+offset_top = 141.0
+offset_right = 71.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8901961, 0.59607846, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.078431375, 0.09411765, 1)
+theme_override_constants/outline_size = 3
+text = "1"
+horizontal_alignment = 1
+
+[node name="Seat3" type="Label" parent="SeatNumbers" unique_id=705710141]
+offset_left = 128.0
+offset_top = 141.0
+offset_right = 144.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8901961, 0.59607846, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.078431375, 0.09411765, 1)
+theme_override_constants/outline_size = 3
+text = "3"
+horizontal_alignment = 1
+
+[node name="Seat4" type="Label" parent="SeatNumbers" unique_id=1984366976]
+offset_left = 172.0
+offset_top = 141.0
+offset_right = 188.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8901961, 0.59607846, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.078431375, 0.09411765, 1)
+theme_override_constants/outline_size = 3
+text = "4"
+horizontal_alignment = 1
+
+[node name="Seat6" type="Label" parent="SeatNumbers" unique_id=175245892]
+offset_left = 245.0
+offset_top = 141.0
+offset_right = 261.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8901961, 0.59607846, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.078431375, 0.09411765, 1)
+theme_override_constants/outline_size = 3
+text = "6"
+horizontal_alignment = 1
+
+[node name="Seat7" type="Label" parent="SeatNumbers" unique_id=2118149720]
+offset_left = 272.0
+offset_top = 141.0
+offset_right = 288.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8901961, 0.59607846, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.078431375, 0.09411765, 1)
+theme_override_constants/outline_size = 3
+text = "7"
+horizontal_alignment = 1
+
+[node name="Seat10" type="Label" parent="SeatNumbers" unique_id=641447333]
+offset_left = 100.0
+offset_top = 198.0
+offset_right = 119.0
+offset_bottom = 221.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8901961, 0.59607846, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.078431375, 0.09411765, 1)
+theme_override_constants/outline_size = 3
+text = "10"
+horizontal_alignment = 1
+
+[node name="Seat11" type="Label" parent="SeatNumbers" unique_id=2063683382]
+offset_left = 128.0
+offset_top = 198.0
+offset_right = 147.0
+offset_bottom = 221.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8901961, 0.59607846, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.078431375, 0.09411765, 1)
+theme_override_constants/outline_size = 3
+text = "11"
+horizontal_alignment = 1
+
+[node name="Seat12" type="Label" parent="SeatNumbers" unique_id=2055984791]
+offset_left = 172.0
+offset_top = 198.0
+offset_right = 191.0
+offset_bottom = 221.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8901961, 0.59607846, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.078431375, 0.09411765, 1)
+theme_override_constants/outline_size = 3
+text = "12"
+horizontal_alignment = 1
+
+[node name="Seat14" type="Label" parent="SeatNumbers" unique_id=2017201661]
+offset_left = 245.0
+offset_top = 198.0
+offset_right = 264.0
+offset_bottom = 221.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8901961, 0.59607846, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.078431375, 0.09411765, 1)
+theme_override_constants/outline_size = 3
+text = "14"
+horizontal_alignment = 1
+
+[node name="Pierre" parent="." unique_id=917758799 instance=ExtResource("9_dldei")]
+modulate = Color(1, 0.9, 0.78, 1)
+z_index = 1
+position = Vector2(220, 188)
+
+[node name="Camera" type="Camera2D" parent="Pierre" unique_id=1089558006]
+limit_left = 0
+limit_top = 0
+limit_right = 726
+limit_bottom = 360
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="InteractionHud" type="Node2D" parent="." unique_id=1776244361]
+script = ExtResource("10_pbdge")

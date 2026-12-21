@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/story/comic_player.tscn" id="1"]
+
+[node name="Crossing" instance=ExtResource("1")]
+sequence_path = "res://data/story/crossing.json"

@@ -17,9 +17,20 @@ Uma aventura 2D de investigação, puzzles, exploração e colecionáveis. O pro
 
 ## Estado do projeto
 
-Pré-produção. O primeiro objetivo é construir uma única estação jogável que demonstre o ciclo principal: explorar, encontrar Sol, investigar, restaurar a energia, configurar a sinalização e fazer o trem chegar.
+O prólogo jogável inclui a sequência de quadrinhos, a exploração do vagão, a travessia animada e o despertar na plataforma. O restante da Estação 01, incluindo o encontro com Sol e os puzzles, pertence à etapa seguinte.
 
-Não iniciar a produção de várias estações antes de validar esse protótipo.
+As duas imagens narrativas aprovadas estão em `assets/story/`. A sequência carrega os arquivos pelo caminho indicado em `data/story/prologue.json`.
+
+### Executar o protótipo
+
+Abra esta pasta no Godot 4 e pressione **F5** (ou use **Executar projeto**). A entrada principal é `scenes/main/main_menu.tscn`.
+
+- **Novo jogo:** abre as duas imagens do prólogo; avance com **Enter**, **Espaço** ou o botão na tela.
+- **WASD/setas:** movimentar Pierre no vagão.
+- **E:** ler o quadro, examinar a mala ou sentar no assento livre. Selecione **Continuar** para ver os três quadros da travessia.
+- No último quadro, selecione **Continuar** para chegar à plataforma. Depois que Pierre se levantar, explore com **WASD/setas**, examine o sinal apagado com **E** ou volte ao menu com **Esc**.
+
+Não iniciar a produção de várias estações antes de validar o protótipo.
 
 ## Documentação
 

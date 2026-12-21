@@ -1,0 +1,15 @@
+{
+  "next_scene": "res://scenes/game/train_carriage.tscn",
+  "pages": [
+    {
+      "image_path": "res://assets/story/Quarto Aconchegante ao Pôr do Sol-2.png",
+      "caption": "Pierre se prepara para aproveitar as férias e conhecer novos lugares.",
+      "accessibility_text": "Pierre arruma a mochila em seu quarto, iluminado pelo pôr do sol."
+    },
+    {
+      "image_path": "res://assets/story/Estação Central ao Pôr do Sol-3.png",
+      "caption": "Ao chegar à Estação Central, começa uma viagem para sair da rotina.",
+      "accessibility_text": "Pierre chega à Estação Central em uma tarde ensolarada."
+    }
+  ]
+}

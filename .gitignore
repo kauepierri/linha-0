@@ -1,0 +1,5 @@
+# Cache e configurações locais gerados pelo editor.
+.godot/
+
+# Builds exportados localmente.
+exports/

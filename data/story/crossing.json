@@ -1,0 +1,17 @@
+{
+  "next_scene": "res://scenes/game/arrival_platform.tscn",
+  "pages": [
+    {
+      "image_path": "res://assets/Vagão ao pôr do sol.png"
+    },
+    {
+      "image_path": "res://assets/Pierre Adormecido ao Entardecer.png"
+    },
+    {
+      "image_path": "res://assets/Vagão Noturno na Névoa Roxa.png",
+      "reflection_path": "res://assets/linha0_travessia_01_reflexos_vidros.png",
+      "glow_path": "res://assets/linha0_travessia_02_brilho_janelas.png",
+      "advance_label": "CONTINUAR  ›"
+    }
+  ]
+}
